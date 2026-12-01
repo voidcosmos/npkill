@@ -17,7 +17,7 @@ import {
   timeout,
 } from 'rxjs';
 import { convertBytesToGb } from '../../utils/unit-conversions.js';
-import { join } from 'path';
+import { join, relative } from 'path';
 import os from 'os';
 
 export interface CalculateResultStatsOptions {
@@ -96,14 +96,10 @@ export class ScanService {
         }
 
         const parentFolder = join(result.path, '../');
-        const normalizedParent = parentFolder.replace(/\\/g, '/').toLowerCase();
-        const normalizedHome = os.homedir().replace(/\\/g, '/').toLowerCase();
-
-        const isDirectChildOfHome =
-          normalizedHome && normalizedParent === normalizedHome;
+        const home = os.homedir();
 
         // If it's directly under HOME, skip modification time calculation
-        if (isDirectChildOfHome) {
+        if (home && relative(home, parentFolder) === '') {
           result.modificationTime = -1;
           return result;
         }
