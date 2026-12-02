@@ -8,6 +8,7 @@ import {
 import { of, firstValueFrom, lastValueFrom, throwError, toArray } from 'rxjs';
 import { convertBytesToGb } from '../../../src/utils/unit-conversions.js';
 import path from 'node:path';
+import os from 'node:os';
 import { DEFAULT_PROFILE } from '../../../src/core/constants/profiles.constants.js';
 
 describe('ScanService', () => {
@@ -138,6 +139,25 @@ describe('ScanService', () => {
   });
 
   describe('calculateResultStats', () => {
+    it('skips the activity scan for a target directly inside the home directory', async () => {
+      const home = path.resolve('test-home');
+      const homedir = jest.spyOn(os, 'homedir').mockReturnValue(home);
+      try {
+        const target = {
+          ...mockCliScanFoundTarget,
+          path: path.join(home, 'node_modules'),
+        };
+        const result = await firstValueFrom(
+          scanService.calculateResultStats(target, { disableSize: true }),
+        );
+
+        expect(mockNpkill.getNewestFile$).not.toHaveBeenCalled();
+        expect(result.modificationTime).toBe(-1);
+      } finally {
+        homedir.mockRestore();
+      }
+    });
+
     it('should calculate size and get modification time for a non-sensitive folder', async () => {
       const mockSize = 1024 * 1024 * 500; // 500 MB
       const newestFile = { path: 'index.js', modificationTime: 1672531200000 }; // Jan 1, 2023
