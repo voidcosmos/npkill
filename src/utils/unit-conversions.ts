@@ -45,7 +45,8 @@ export function formatSize(
   } else {
     // auto
     const sizeInMB = convertGBToMB(sizeInGB);
-    if (sizeInMB < 1024) {
+    // Compare the rounded value: 1023.6 MB is displayed as "1024 MB" otherwise.
+    if (Math.round(sizeInMB) < 1024) {
       value = sizeInMB;
       unit = 'MB';
     } else {
