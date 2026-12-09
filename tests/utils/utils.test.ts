@@ -50,6 +50,13 @@ describe('unit-conversions', () => {
         { unit: 'GB', text: '1.00 GB' },
       ],
       [
+        'switch to GB in auto mode when MB rounds up to 1024',
+        1023.6 / 1024,
+        'auto',
+        undefined,
+        { unit: 'GB', text: '1.00 GB' },
+      ],
+      [
         'show MB without decimals in MB mode',
         1.5,
         'mb',
