@@ -98,11 +98,14 @@ export class ResultDetailsUi extends BaseUi implements InteractiveUi {
       x: 1,
       y: currentRow++,
     });
-    this.printAt('-'.repeat(maxWidth - 4), { x: 2, y: currentRow++ });
+    this.printAt('-'.repeat(Math.max(0, maxWidth - 4)), {
+      x: 2,
+      y: currentRow++,
+    });
 
     // Path
     const targetName = path.split(/[/\\]/).filter(Boolean).pop() || '';
-    const wrappedPath = wrapPath(path, maxWidth - 4);
+    const wrappedPath = wrapPath(path, Math.max(1, maxWidth - 4));
     this.printAt(pc.cyan('Path:'), { x: 2, y: currentRow++ });
     for (let i = 0; i < wrappedPath.length; i++) {
       const line = wrappedPath[i];
@@ -185,7 +188,7 @@ export class ResultDetailsUi extends BaseUi implements InteractiveUi {
         const mainInfo = warningMatch[1].trim();
         const warningText = warningMatch[2].trim();
 
-        const infoLines = wrapText(mainInfo, maxWidth - 2);
+        const infoLines = wrapText(mainInfo, Math.max(1, maxWidth - 2));
         for (const line of infoLines) {
           this.printAt(pc.gray(line), {
             x: 2,
@@ -193,7 +196,10 @@ export class ResultDetailsUi extends BaseUi implements InteractiveUi {
           });
         }
 
-        const warningLines = wrapText(`⚠️ ${warningText}`, maxWidth - 2);
+        const warningLines = wrapText(
+          `⚠️ ${warningText}`,
+          Math.max(1, maxWidth - 2),
+        );
         for (const line of warningLines) {
           this.printAt(pc.yellow(line), {
             x: 2,
@@ -201,7 +207,7 @@ export class ResultDetailsUi extends BaseUi implements InteractiveUi {
           });
         }
       } else {
-        const infoLines = wrapText(targetInfo, maxWidth - 2);
+        const infoLines = wrapText(targetInfo, Math.max(1, maxWidth - 2));
         for (const line of infoLines) {
           this.printAt(pc.gray(line), {
             x: 2,
