@@ -430,7 +430,10 @@ export class ResultsUi extends HeavyUi implements InteractiveUi {
   private noResults(): void {
     const message = 'No results found!';
     this.printAt(message, {
-      x: Math.floor(this.terminal.columns / 2 - message.length / 2),
+      x: Math.max(
+        0,
+        Math.floor(this.terminal.columns / 2 - message.length / 2),
+      ),
       y: MARGINS.ROW_RESULTS_START + 2,
     });
   }
