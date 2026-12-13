@@ -185,4 +185,25 @@ describe('ResultsUi', () => {
       expect(resultsUi['rangeSelectionStart']).toBe(null);
     });
   });
+
+  it('should clamp noResults x coordinate to 0 on narrow terminals', () => {
+    (
+      global.process.stdout as unknown as {
+        columns: number;
+      }
+    ).columns = 10;
+    const printAtSpy = jest.spyOn(
+      resultsUi as unknown as {
+        printAt: (text: string, pos: { x: number; y: number }) => void;
+      },
+      'printAt',
+    );
+
+    (resultsUi as unknown as { noResults: () => void }).noResults();
+
+    expect(printAtSpy).toHaveBeenCalledWith(
+      'No results found!',
+      expect.objectContaining({ x: 0 }),
+    );
+  });
 });
