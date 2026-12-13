@@ -76,6 +76,12 @@ describe('Result Service', () => {
 
       expect(resultService.results).toEqual(mockResults);
     });
+
+    it('should ignore Object.prototype property names as sort methods', () => {
+      resultService.sortResults('toString');
+
+      expect(resultService.results).toEqual(mockResults);
+    });
   });
 
   describe('#getStats', () => {

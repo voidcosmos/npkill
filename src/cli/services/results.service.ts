@@ -16,6 +16,9 @@ export class ResultsService {
   }
 
   sortResults(method: string): void {
+    if (!Object.hasOwn(RESULT_SORT, method)) {
+      return;
+    }
     this.results = this.results.sort(RESULT_SORT[method]);
   }
 
