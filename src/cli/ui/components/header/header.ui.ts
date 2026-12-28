@@ -117,7 +117,7 @@ export class HeaderUi extends BaseUi {
       const isActive = option === options[this.activeMenuIndex];
       const colorFn = isActive
         ? (v: string) => pc.bgYellow(pc.black(pc.bold(pc.underline(v))))
-        : (v: string) => pc.bgYellow(pc.gray(v));
+        : (v: string) => pc.bgYellow(pc.black(v));
 
       this.printAt(colorFn(option), {
         x: xStart,
